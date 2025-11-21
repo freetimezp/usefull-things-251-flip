@@ -16,17 +16,55 @@ body {
     height: 100vh;
     overflow: hidden;
     background: #141414;
+    background: linear-gradient(135deg, #0d0d0f, #1a1a1f, #251a2c);
+    background-size: 400% 400%;
+    animation: bgflow 12s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+@keyframes bgflow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .container {
     width: 300px;
     height: 500px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     perspective: 1000px;
     transform-style: preserve-3d;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 70%);
+    animation: fog 8s infinite ease-in-out;
+    filter: blur(60px);
+    z-index: -1;
+}
+
+@keyframes fog {
+    0% {
+        transform: translate(-50px, -50px);
+    }
+    50% {
+        transform: translate(50px, 50px);
+    }
+    100% {
+        transform: translate(-50px, -50px);
+    }
 }
 
 .flipcard {
@@ -35,6 +73,32 @@ body {
     position: relative;
     transition: 0.8s;
     transform-style: preserve-3d;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    animation: aura 4s ease-in-out infinite, breathe 6s ease-in-out infinite;
+}
+
+@keyframes aura {
+    0% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    }
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    }
+}
+
+@keyframes breathe {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.015);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 .flipcard .front {
@@ -48,7 +112,13 @@ body {
     transition: 0.8s;
     transform-style: preserve-3d;
     z-index: 100;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(3px);
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.flipcard:active {
+    transform: scale(1.05);
 }
 
 .front video {
@@ -69,14 +139,14 @@ body {
     transform-style: preserve-3d;
     z-index: 99;
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-    background: #fff;
+    background: linear-gradient(to right, #be93c5, #7bc6cc);
     width: 100%;
     height: 500px;
     transform: rotateY(180deg);
 }
 
 .back {
-    padding: 1em;
+    padding: 2em;
 }
 .back h4 {
     font-size: 30px;
@@ -88,10 +158,63 @@ body {
     font-size: 18px;
 }
 
+.back::after {
+    content: "☉ ☾ ✶ ✦ ✧";
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    font-size: 28px;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: 1s;
+}
+
+.container:hover .back::after {
+    opacity: 0.4;
+}
+
 .container:hover .front {
     transform: rotateY(-180deg);
 }
 
 .container:hover .back {
     transform: rotateY(0deg);
+}
+
+.container::after {
+    content: "✦";
+    position: absolute;
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.5);
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+    transition: 1s ease;
+    z-index: 15;
+}
+
+.container:hover::after {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(2);
+}
+
+.magic {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url("../images/particles.gif");
+    mix-blend-mode: screen;
+    opacity: 0.5;
+}
+
+.back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/glitch.gif");
+    mix-blend-mode: lighten;
+    opacity: 0.8;
+    pointer-events: none;
 }
